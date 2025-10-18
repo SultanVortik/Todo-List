@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link
+      rel="apple-touch-icon"
+      sizes="180x180"
+      href="favicon/apple-touch-icon.png"
+    />
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="32x32"
+      href="favicon/favicon-32x32.png"
+    />
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="16x16"
+      href="favicon/favicon-16x16.png"
+    />
+    <link rel="manifest" href="favicon/site.webmanifest" />
+    <link rel="stylesheet" href="style/index.css" />
+    <title>Todo List</title>
+  </head>
+  <body>
+    <header class="header">
+     <div class="info-block">
+      <a href="https://github.com/SultanVortik?tab=overview&from=2025-10-01&to=2025-10-11">GitHub</a>
+      <a href="#aboutUs">About us</a>
+      <a href="#contacts">contacts</a>
+      <h1>Todo List</h1>
+      <h3>your daily routine</h3>
+     </div>
+    </header>
+    <main>
+      <div class="main-container">
+        <label class="search-block">
+          <input type="search" placeholder="search task"  id="search-task"/>
+          <button class="add-task-button" id="buttonAdd">+</button>
+        </label>
+        <div class="tasks-block" id="tasks-block">
+          <div class="task" title="Task 1">
+            <input type="checkbox" class="task-checkbox" />
+            <span class="task-text" >Task 1</span>
+            <button class="delete-task" id="deleteButton">Delete</button>
+          </div>
+          <div class="task" title="Task 2">
+            <input type="checkbox" class="task-checkbox"/>
+            <span class="task-text">Task 2</span>
+            <button class="delete-task" id="deleteButton">Delete</button>
+          </div>
+          <div class="task" title="Task 3">
+            <input type="checkbox"class="task-checkbox" />
+            <span class="task-text">Task 3</span>
+            <button class="delete-task" id="deleteButton">Delete</button>
+          </div>
+        </div>
+      </div>
+    </main>
+    <footer class="footer-container"> 
+      <h3>Todo List</h3>
+      <div id="contacts" class="contacts">
+        <span>email: TodoList@gmail.com</span>
+      </div>
+      <span id="aboutUs">Created as a pet project to test and add basic knowledge of HTML, CSS, JS.</span>
+      <a href="https://github.com/SultanVortik/TodoListOnlyJS" id="githubProject">Project on GitHub</a>
+      <span id="copyright">Copyright 2025</span>
+    </footer>
+    <script src="JS/index.js"></script>
+  </body>
+</html>

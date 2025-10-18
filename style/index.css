@@ -1,0 +1,193 @@
+@font-face {
+    font-family: 'inter', sans-serif;
+    src: url(../fonts/Inter-Italic-VariableFont_opsz\,wght.ttf) format(ttf)
+         url(../fonts/Inter-VariableFont_opsz\,wght.ttf) format(ttf);
+}
+
+* {
+    text-decoration: none;
+    font-family: 'inter', sans-serif;
+    color: white;
+}
+
+
+
+body {
+    margin: 0;
+    padding: 0;
+}
+
+.header {
+    height: 100vh;
+    background-image: url(../img/header.jpg);
+    background-size: cover;
+    display: flex;
+    flex-direction: column;
+    
+}
+
+.info-block {
+    position: absolute;
+    right: 10%;
+    top: 10vh;
+}
+
+.info-block h1 {
+    line-height: 60vh;
+    font-size: 8em;
+    animation-name: colorAnimation;
+    animation-duration: 20s;
+    animation-iteration-count: infinite;
+}
+
+.info-block h3 {
+    margin-top: -30vh;
+    margin-left: 20vw;
+    font-size: 1em;
+    animation-name: colorAnimation;
+    animation-duration: 20s;
+    animation-iteration-count: infinite;
+}
+.info-block a {
+    margin-left: 20%;
+    font-size: 2vh;
+    transition: 0.3s; 
+}
+
+.info-block a:hover {
+    color: #838383;
+    transition: 0.3s;
+}
+
+@keyframes colorAnimation {
+    33% {
+        color: rgb(0, 0, 0);
+    }
+    66% {
+        color: rgb(184, 186, 186);
+    }
+    100% {
+        color: rgb(237, 242, 208);
+    }
+}
+
+.main-container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    margin-top: 15vh;
+}
+
+#search-task {
+    width: 70vw;
+    height: 7vh;
+    margin-top: 30vh;
+    color: black;
+    font-size: 5em;
+    background-color: transparent;
+    border: none;
+    outline: none;
+    border-bottom: 1px solid black;
+    transition: 0.3s;
+}
+
+#search-task:focus {
+    box-shadow: 5px 5px 5px grey ;
+    border: none;
+    transition: 0.3s;
+}
+
+.add-task-button {
+    color: black;
+    font-size: 5em;
+    background-color: transparent;
+    border: none;
+    transition: 0.3s;
+}
+
+.add-task-button:hover {
+    color: #838383;
+    transition: 0.3s;
+}
+
+.tasks-block {
+    width: 70vw;
+    display: flex;
+    align-items: center; 
+    justify-content: center;
+    flex-direction: column;
+    margin-top: 5vh;
+}
+
+.task {
+    width: 95%;
+    display: flex; 
+    justify-content: space-between;
+    align-items: center;
+    color: black;
+    margin-top: 10vh;
+}
+
+.task-text {
+    color: black;
+    font-size: 4em;
+    width: 85%;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    transition: 0.3s;
+}
+
+.delete-task {
+    color: black;
+    background-color: transparent;
+    background-color: white;
+    border: none;
+    font-size: 2em;
+    transition: 0.3s;
+    border-radius: 5px;
+}
+.delete-task:hover {
+    box-shadow: 5px 5px 5px grey ;
+    transition: 0.3s;
+}
+
+.task-checkbox {
+  accent-color: black;
+  width: 3em;
+  height: 3em;
+}
+
+.task-checkbox:checked + .task-text {
+    text-decoration: line-through;
+    color: grey;
+    transition: 0.3s;
+}
+
+
+.footer-container {
+    background-image: url(../img/header.jpg);
+    background-size: cover;
+    background-position: 0px -900px;
+    width: 100%;
+    height: 30vh;
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    flex-direction: column;
+    margin-top: 50vh;
+}
+
+#githubProject {
+    transition: 0.3s;
+}
+
+#githubProject:hover {
+    color: grey;
+    transition: 0.3s;
+}
+
+#copyright {
+    text-decoration: underline;
+}
