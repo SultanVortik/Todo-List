@@ -4,52 +4,56 @@ const tasksBlockArray = tasksBlock.getElementsByClassName('task');
 const deleteButton = document.getElementsByClassName('delete-task');
 
 
-//let totalTasks = [
-//    {title: 'Task 1'},
-//    {title: 'Task 2'}
-//];
-
-localStorage.setItem('totalTasks', [
-    {title: 'Task 1'},
-    {title: 'Task 2'}
-])
-
-let totalTasks = []
-totalTasks = JSON.parse(localStorage.getItem('totalTasks'))
-
-console.log(totalTasks)
-
-function addTask() {
-    const textForTask = window.prompt("Write text");
-    totalTasks.push({title: textForTask})
-    const taskIndex = totalTasks[totalTasks.length-1];
+function renderTasks() {
+   const tasks = localStorage.getItem('tasksArray')
+   const tasksParse = JSON.parse(tasks)
+   tasksParse.map((task) => {
     tasksBlock.innerHTML += `
-        <div class="task" title=${taskIndex.title}>
+        <div class="task" title=${task.title}>
             <input type="checkbox" class="task-checkbox" />
-            <span class="task-text" >${taskIndex.title}</span>
+            <span class="task-text" >${task.title}</span>
             <button class="delete-task" id="deleteButton">Delete</button>
         </div>
-         `;
+    `
+   })
+
 }
 
-function deleteTask(parentTitle){
-    totalTasks.map((task, index) => {
-        if (task.title === parentTitle) {
-            delete totalTasks[index]
-            console.log('succsess')
-        } else {
-            console.log(parentTitle)
-            console.log(Error.name)
+function addTask() {
+    const titleForTask = window.prompt("New Task");
+    let tasks = JSON.parse(localStorage.getItem('tasksArray')) || [];
+    tasks.push({title: titleForTask, isDone: false});
+    localStorage.setItem('tasksArray', JSON.stringify(tasks));
+    window.location.reload()
+    renderTasks();
+    addDeleteHandler()
+}
+
+function deleteTask(event) {
+    let tasks = JSON.parse(localStorage.getItem('tasksArray')) || [];
+    let parentElm = event.target.parentElement;
+    //console.log(parentElm.getAttribute('title'))
+
+    tasks.forEach((task, index) => {
+        if (task.title === parentElm.getAttribute('title')) {
+            tasks.splice(index, 1)
         }
-
     })
+    localStorage.setItem('tasksArray', JSON.stringify(tasks))
+    window.location.reload()
+    renderTasks();
 }
 
-buttonAdd.addEventListener('click', addTask);
-//deleteButton.addEventListener('click', deleteTask);
-for (var i = 0 ; i < deleteButton.length; i++) {
-   deleteButton[i].addEventListener('click', (e) => {deleteTask(e.target.parentElement.getAttribute('title'))}) ; 
+
+function addDeleteHandler() {
+    for (let i = 0; i < deleteButton.length; i++) {
+        deleteButton[i].addEventListener('click', deleteTask)
+    }
 }
+
+buttonAdd.addEventListener('click', addTask)
+renderTasks()
+addDeleteHandler()
 
 
 
