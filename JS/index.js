@@ -2,6 +2,8 @@ const buttonAdd = document.getElementById('buttonAdd');
 const tasksBlock = document.getElementById('tasks-block');
 const tasksBlockArray = tasksBlock.getElementsByClassName('task');
 const deleteButton = document.getElementsByClassName('delete-task');
+const searchTasks = document.getElementById('search-task');
+
 
 
 function renderTasks() {
@@ -10,7 +12,6 @@ function renderTasks() {
    tasksParse.map((task) => {
     tasksBlock.innerHTML += `
         <div class="task" title=${task.title}>
-            <input type="checkbox" class="task-checkbox" />
             <span class="task-text" >${task.title}</span>
             <button class="delete-task" id="deleteButton">Delete</button>
         </div>
@@ -32,7 +33,6 @@ function addTask() {
 function deleteTask(event) {
     let tasks = JSON.parse(localStorage.getItem('tasksArray')) || [];
     let parentElm = event.target.parentElement;
-    //console.log(parentElm.getAttribute('title'))
 
     tasks.forEach((task, index) => {
         if (task.title === parentElm.getAttribute('title')) {
@@ -51,9 +51,35 @@ function addDeleteHandler() {
     }
 }
 
+
 buttonAdd.addEventListener('click', addTask)
 renderTasks()
 addDeleteHandler()
+searchTasks.addEventListener('keydown', (event) => {
+    if (event.key === 'Enter') {
+        let tasks = JSON.parse(localStorage.getItem('tasksArray')) || [];
+
+        tasks.forEach((task) => {
+            if (task.title === searchTasks.value) {
+                tasksBlock.innerHTML = `
+                    <div class="task" title=${task.title}>
+                        <span class="task-text" >${task.title}</span>
+                        <button class="delete-task" id="deleteButton">Delete</button>
+                    </div>
+                `
+                console.log('Успех')
+            } else {
+                tasksBlock.innerHTML = `
+                    <div class="task">
+                        <span class="task-text" >Задача не найдена</span>
+                    </div>
+                `
+                console.log('Ошибка')
+            }
+        })
+    }
+})
+
 
 
 
